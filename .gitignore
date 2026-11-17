@@ -1,0 +1,8 @@
+# Built binaries (anchored to this folder so the shortlink/ source folder name is not matched)
+/shortlink
+/shortlink-bin
+
+# Secrets: never commit these
+*.pem
+.env
+.env.*
