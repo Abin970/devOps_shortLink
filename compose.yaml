@@ -1,0 +1,42 @@
+# Local development only. The password below is a throwaway value for this laptop stack.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: shortlink
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: shortlink
+    volumes:
+      - shortlink-pgdata:/var/lib/postgresql/data
+    # Not published to the host, so it cannot clash with other Postgres containers on 5432 or 5434.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shortlink -d shortlink"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    build: .
+    image: shortlink:local
+    entrypoint: ["/app/migrate"]
+    environment:
+      DATABASE_URL: postgresql://shortlink:dev@db:5432/shortlink
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build: .
+    image: shortlink:local
+    environment:
+      PORT: "8080"
+      APP_VERSION: compose
+      DATABASE_URL: postgresql://shortlink:dev@db:5432/shortlink
+    ports:
+      - "8080:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  shortlink-pgdata:
