@@ -25,3 +25,18 @@ jobs:
 
       - name: Build image
         run: docker build -t shortlink:ci .
+
+      # Start the image and check that it answers. /livez does not need the database, and the
+      # app connects lazily, so a placeholder DATABASE_URL is enough to start it.
+      - name: Smoke test the image
+        run: |
+          docker run -d --name smoke -p 8080:8080 \
+            -e DATABASE_URL=postgresql://smoke:smoke@127.0.0.1:1/smoke \
+            shortlink:ci
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 http://localhost:8080/livez
+
+      - name: Show container logs and clean up
+        if: always()
+        run: |
+          docker logs smoke || true
+          docker rm -f smoke || true
