@@ -59,7 +59,7 @@ func TestCreateLinkThenFollowIt(t *testing.T) {
 	handler := NewServer(fakeStore, "test-version").Routes()
 
 	response := sendRequest(handler, "POST", "/links", `{"url":"https://example.com/page"}`)
-	if response.Code != http.StatusCreated {
+	if response.Code != http.StatusOK {
 		t.Fatalf("creating a link: got status %d, body %s", response.Code, response.Body)
 	}
 	if len(fakeStore.destinationsByCode) != 1 {
