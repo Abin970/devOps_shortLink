@@ -129,13 +129,24 @@ jobs:
             | jq 'del(.taskDefinitionArn, .revision, .status, .requiresAttributes, .compatibilities, .registeredAt, .registeredBy)' \
             > task-definition.json
 
+      # Build the image name here instead of reading it from push-image. The push has already
+      # run, so this is the same image. Account ID is read at runtime, so it stays out of git.
+      - name: Work out the image to deploy
+        id: image
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+        run: |
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          echo "image=$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPOSITORY:$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+
       - name: Render new image and APP_VERSION
         id: render
         uses: aws-actions/amazon-ecs-render-task-definition@v1
         with:
           task-definition: task-definition.json
           container-name: shortlink
-          image: ${{ needs.push-image.outputs.image }}
+          image: ${{ steps.image.outputs.image }}
           environment-variables: APP_VERSION=${{ github.sha }}
 
       - name: Deploy to ECS and wait for stability
