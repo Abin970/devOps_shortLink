@@ -91,5 +91,5 @@ func (store *PostgresLinkStore) FindDestinationURL(ctx context.Context, shortCod
 
 // CheckConnection asks Postgres to answer a trivial request.
 func (store *PostgresLinkStore) CheckConnection(ctx context.Context) error {
-	return errors.New("deliberate failure for the rollack drill")
+	return store.connectionPool.Ping(ctx)
 }
