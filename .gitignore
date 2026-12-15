@@ -6,3 +6,9 @@
 *.pem
 .env
 .env.*
+
+# OpenTofu: state can hold secrets in plain text
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
