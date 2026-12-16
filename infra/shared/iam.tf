@@ -1,8 +1,8 @@
-data "aws_caller_identity" "current" {}   # asks AWS "which account am I in?"
+data "aws_caller_identity" "current" {} # asks AWS "which account am I in?"
 
 locals {
-    account_id          = data.aws_caller_identity.current.account_id
-    deploy_policy_arn   = "arn:aws:iam::${local.account_id}:policy/shortlink-ci-ecs-deploy"
+  account_id        = data.aws_caller_identity.current.account_id
+  deploy_policy_arn = "arn:aws:iam::${local.account_id}:policy/shortlink-ci-ecs-deploy"
 }
 
 # --- the five existing objects, by their real IDs ---
@@ -79,7 +79,7 @@ resource "aws_iam_role_policy" "ecr_push" {
           "ecr:CompleteLayerUpload",
           "ecr:PutImage",
         ]
-        Resource = aws_ecr_repository.app.arn   # a reference, no account number typed
+        Resource = aws_ecr_repository.app.arn # a reference, no account number typed
       },
     ]
   })
@@ -102,7 +102,7 @@ resource "aws_iam_policy" "ecs_deploy" {
         Sid      = "UpdateShortlinkService"
         Effect   = "Allow"
         Action   = ["ecs:DescribeServices", "ecs:UpdateService"]
-        Resource = "arn:aws:ecs:ap-south-1:${local.account_id}:service/shorlink-e6uc8u/shortlink-def-234ck0-service-f9jp7s83"
+        Resource = "arn:aws:ecs:ap-south-1:${local.account_id}:service/shortlink/shortlink-dev"
       },
       {
         Sid      = "WaitForRollout"
@@ -114,7 +114,7 @@ resource "aws_iam_policy" "ecs_deploy" {
         Sid      = "PassExecutionRoleToEcs"
         Effect   = "Allow"
         Action   = "iam:PassRole"
-        Resource = "arn:aws:iam::${local.account_id}:role/shortlink-task-execution"
+        Resource = "arn:aws:iam::${local.account_id}:role/shortlink-dev-task-execution"
         Condition = {
           StringEquals = { "iam:PassedToService" = "ecs-tasks.amazonaws.com" }
         }
