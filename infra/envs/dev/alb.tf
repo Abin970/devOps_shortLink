@@ -9,7 +9,7 @@ resource "aws_lb" "main" {
   load_balancer_type = "application"
   internal           = false
   security_groups    = [aws_security_group.alb.id]
-  subnets            = [for s in aws_subnet.public : s.id]
+  subnets            = values(module.network.public_subnet_ids)
 }
 
 resource "aws_lb_target_group" "tasks" {
@@ -17,7 +17,7 @@ resource "aws_lb_target_group" "tasks" {
   port        = 8080
   protocol    = "HTTP"
   target_type = "ip" # Fargate tasks register by IP, not instance ID
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = module.network.vpc_id
 
   health_check {
     path                = "/healthz"

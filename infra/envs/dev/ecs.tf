@@ -60,7 +60,7 @@ resource "aws_ecs_task_definition" "app" {
   }])
 
   lifecycle {
-    ignore_changes = [container_definitions]   # CI owns the image; OpenTofu only sets it at creation
+    ignore_changes = [container_definitions] # CI owns the image; OpenTofu only sets it at creation
   }
 }
 
@@ -77,7 +77,7 @@ resource "aws_ecs_service" "app" {
   }
 
   network_configuration {
-    subnets          = [for s in aws_subnet.public : s.id]
+    subnets          = values(module.network.public_subnet_ids)
     security_groups  = [aws_security_group.tasks.id]
     assign_public_ip = true # no NAT gateway, so tasks need a public IP to reach ECR
   }

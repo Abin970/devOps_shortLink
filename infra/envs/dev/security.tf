@@ -1,13 +1,13 @@
 resource "aws_security_group" "tasks" {
   name        = "shortlink-dev_task"
   description = "Fargate"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = module.network.vpc_id
 }
 
 resource "aws_security_group" "db" {
   name        = "shortlink-dev-db"
   description = "Postgres VM"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = module.network.vpc_id
 }
 
 # Postgres accepts connections only from members of the tasks group
@@ -38,7 +38,7 @@ resource "aws_vpc_security_group_egress_rule" "tasks_all_out" {
 resource "aws_security_group" "alb" {
   name        = "shortlink-dev-alb"
   description = "Public load balancer"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = module.network.vpc_id
 }
 
 resource "aws_vpc_security_group_ingress_rule" "alb_http" {
