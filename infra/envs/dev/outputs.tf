@@ -1,14 +1,14 @@
 #hcl
 output "vpc_id" {
-  value = aws_vpc.main.id
+  value = module.network.vpc_id
 }
 
 output "public_subnet_ids" {
-  value = [for s in aws_subnet.public : s.id]
+  value = values(module.network.public_subnet_ids)
 }
 
 output "private_subnet_ids" {
-  value = [for s in aws_subnet.private : s.id]
+  value = values(module.network.private_subnet_ids)
 }
 
 output "db_instance_id" {

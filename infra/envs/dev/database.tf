@@ -11,7 +11,7 @@ resource "random_password" "db" {
 resource "aws_instance" "db" {
   ami                         = data.aws_ssm_parameter.al2023.value
   instance_type               = "t3.micro"
-  subnet_id                   = aws_subnet.public["ap-south-1a"].id
+  subnet_id                   = module.network.public_subnet_ids["ap-south-1a"]
   vpc_security_group_ids      = [aws_security_group.db.id]
   iam_instance_profile        = aws_iam_instance_profile.db_vm.name
   associate_public_ip_address = true
