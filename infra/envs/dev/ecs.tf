@@ -47,7 +47,7 @@ resource "aws_ecs_task_definition" "app" {
     environment = [
       { name = "PORT", value = "8080" },
       { name = "APP_VERSION", value = var.image_tag },
-      { name = "DATABASE_URL", value = "postgresql://shortlink:${random_password.db.result}@${aws_instance.db.private_ip}:5432/shortlink" },
+      { name = "DATABASE_URL", value = "postgresql://shortlink:${module.database_vm.password}@${module.database_vm.private_ip}:5432/shortlink" },
     ]
     logConfiguration = {
       logDriver = "awslogs"

@@ -1,32 +1,32 @@
 moved {
-  from = aws_vpc.main
-  to   = module.network.aws_vpc.main
+  from = random_password.db
+  to   = module.database_vm.random_password.db
 }
 moved {
-  from = aws_subnet.public
-  to   = module.network.aws_subnet.public
+  from = aws_instance.db
+  to   = module.database_vm.aws_instance.db
 }
 moved {
-  from = aws_subnet.private
-  to   = module.network.aws_subnet.private
+  from = aws_security_group.db
+  to   = module.database_vm.aws_security_group.db
 }
 moved {
-  from = aws_internet_gateway.main
-  to   = module.network.aws_internet_gateway.main
+  from = aws_vpc_security_group_egress_rule.db_all_out
+  to   = module.database_vm.aws_vpc_security_group_egress_rule.db_all_out
 }
 moved {
-  from = aws_route_table.public
-  to   = module.network.aws_route_table.public
+  from = aws_iam_role.db_vm
+  to   = module.database_vm.aws_iam_role.db_vm
 }
 moved {
-  from = aws_route_table.private
-  to   = module.network.aws_route_table.private
+  from = aws_iam_role_policy_attachment.db_vm_ssm
+  to   = module.database_vm.aws_iam_role_policy_attachment.db_vm_ssm
 }
 moved {
-  from = aws_route_table_association.public
-  to   = module.network.aws_route_table_association.public
+  from = aws_iam_instance_profile.db_vm
+  to   = module.database_vm.aws_iam_instance_profile.db_vm
 }
 moved {
-  from = aws_route_table_association.private
-  to   = module.network.aws_route_table_association.private
+  from = aws_iam_role_policy.db_vm_backup_read
+  to   = module.database_vm.aws_iam_role_policy.db_vm_backup_read
 }

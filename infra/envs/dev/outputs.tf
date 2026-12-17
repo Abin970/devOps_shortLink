@@ -1,4 +1,4 @@
-#hcl
+
 output "vpc_id" {
   value = module.network.vpc_id
 }
@@ -12,10 +12,10 @@ output "private_subnet_ids" {
 }
 
 output "db_instance_id" {
-  value = aws_instance.db.id
+  value = module.database_vm.instance_id
 }
 output "db_private_ip" {
-  value = aws_instance.db.private_ip
+  value = module.database_vm.private_ip
 }
 
 output "certificate_validation_records" {
