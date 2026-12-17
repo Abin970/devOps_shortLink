@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [master]
+    paths-ignore:
+      - 'infra/**'
+      - '*.md'
 
 permissions:
   contents: read
