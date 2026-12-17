@@ -58,6 +58,10 @@ resource "aws_ecs_task_definition" "app" {
       }
     }
   }])
+
+  lifecycle {
+    ignore_changes = [container_definitions]   # CI owns the image; OpenTofu only sets it at creation
+  }
 }
 
 resource "aws_ecs_service" "app" {
