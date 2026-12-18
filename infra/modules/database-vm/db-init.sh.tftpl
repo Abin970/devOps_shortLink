@@ -10,7 +10,7 @@ echo "listen_addresses = '*'" >> /var/lib/pgsql/data/postgresql.conf
 
 # Same fix as Stage 1: local logins use passwords, not "ident". Then allow the VPC.
 sed -i -E 's/^(host\s+all\s+all\s+(127\.0\.0\.1\/32|::1\/128)\s+)ident/\1scram-sha-256/' /var/lib/pgsql/data/pg_hba.conf
-echo "host shortlink shortlink 10.0.0.0/16 scram-sha-256" >> /var/lib/pgsql/data/pg_hba.conf
+echo "host shortlink shortlink ${client_cidr} scram-sha-256" >> /var/lib/pgsql/data/pg_hba.conf
 
 systemctl enable --now postgresql
 
