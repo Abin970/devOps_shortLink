@@ -79,10 +79,10 @@ resource "aws_instance" "db" {
   iam_instance_profile        = aws_iam_instance_profile.db_vm.name
   associate_public_ip_address = true
 
-  user_data                   = templatefile("${path.module}/db-init.sh.tftpl", { 
-                                db_password = random_password.db.result
-                                client_cidr = var.client_cidr
-                               })
+  user_data = templatefile("${path.module}/db-init.sh.tftpl", {
+    db_password = random_password.db.result
+    client_cidr = var.client_cidr
+  })
   user_data_replace_on_change = true
 
   metadata_options {

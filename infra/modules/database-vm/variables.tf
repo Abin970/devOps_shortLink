@@ -20,5 +20,5 @@ variable "instance_type" {
 }
 
 variable "client_cidr" {
-  type    = string
+  type = string
 }
